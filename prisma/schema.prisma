@@ -1,0 +1,98 @@
+// Kym & Co. AI Film Studio — Prisma schema (PostgreSQL / Supabase-compatible)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum AspectRatio {
+  RATIO_9_16
+  RATIO_16_9
+  RATIO_1_1
+}
+
+enum TalentTier {
+  STOCK
+  SIGNATURE
+  HERO
+}
+
+model AiActor {
+  id                String     @id @default(uuid()) @db.Uuid
+  name              String
+  tier              TalentTier
+  modelSeed         Int        @map("model_seed")
+  voiceId           String     @map("voice_id")
+  performanceStyle  String     @map("performance_style")
+  bio               String     @map("bio")
+  managedBy         String     @default("Kym The CEO") @map("managed_by")
+  createdAt         DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  sceneConfigs SceneConfig[]
+
+  @@map("ai_actors")
+}
+
+model Production {
+  id           String      @id @default(uuid()) @db.Uuid
+  title        String
+  aspectRatio  AspectRatio @map("aspect_ratio")
+  kind         String
+  ownerHandle  String      @default("Kym The CEO") @map("owner_handle")
+  createdAt    DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt    DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  scriptSegments ScriptSegment[]
+  sceneConfigs   SceneConfig[]
+
+  @@map("productions")
+}
+
+model ScriptSegment {
+  id             String   @id @default(uuid()) @db.Uuid
+  productionId   String   @map("production_id") @db.Uuid
+  sequenceNumber Int      @map("sequence_number")
+  dialogue       String   @db.Text
+  emotion        String
+  lipSyncCue     String?  @map("lip_sync_cue")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  production Production @relation(fields: [productionId], references: [id], onDelete: Cascade)
+
+  @@unique([productionId, sequenceNumber])
+  @@index([productionId])
+  @@map("script_segments")
+}
+
+model SceneConfig {
+  id             String   @id @default(uuid()) @db.Uuid
+  productionId   String   @map("production_id") @db.Uuid
+  actorId        String   @map("ai_actor_id") @db.Uuid
+  lightingPreset String   @map("lighting_preset")
+  cameraAngle    String   @map("camera_angle")
+  sceneNumber    Int      @map("scene_number")
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt      DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  production Production @relation(fields: [productionId], references: [id], onDelete: Cascade)
+  actor      AiActor    @relation(fields: [actorId], references: [id], onDelete: Restrict)
+
+  @@unique([productionId, sceneNumber, actorId])
+  @@index([productionId])
+  @@map("scene_configs")
+}
+
+model RentalTransaction {
+  id               String   @id @default(uuid()) @db.Uuid
+  aiActorId        String   @map("ai_actor_id") @db.Uuid
+  baseAmountCents  BigInt   @map("base_amount_cents")
+  currency         String   @default("USD")
+  createdAt        DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  @@map("rental_transactions")
+}

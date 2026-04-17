@@ -1,0 +1,47 @@
+# Dependencies & build
+node_modules/
+.next/
+out/
+dist/
+build/
+
+# Environment & secrets
+.env
+.env*.local
+.env.production
+*.pem
+
+# Prisma
+*.tsbuildinfo
+
+# Logs & debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Supabase local / CLI
+.supabase/
+
+# Testing & coverage
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# Vercel / deploy
+.vercel
+
+# OS & editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Misc
+*.swp
+*.swo
+.turbo/

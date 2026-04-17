@@ -1,0 +1,9 @@
+# Kym & Co. AI Film Studio
+
+- **Stack target**: Next.js App Router, TypeScript, Tailwind CSS, Lucide React, Supabase.
+- **Manager identity**: Roster and talent metadata reference **Kym The CEO** where applicable.
+- **Language**: Do not use religious terminology in code, UI, identifiers, comments, or docs — **or in generated sample content** (seed backstories, test fixtures, mocks, demo copy, and any other synthetic narrative text).
+- **Continuity**: Each AI actor has immutable `model_seed` (integer) and `voice_id` (string); never overwrite after creation.
+- **Agency**: Fixed **10%** royalty on qualifying rental base amounts unless product requirements change.
+- **Production**: Support aspect ratios **9:16**, **16:9**, **1:1**.
+- Work in agreed phases; avoid scope creep between phases.
